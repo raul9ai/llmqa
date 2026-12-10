@@ -1,0 +1,30 @@
+# Tool inventory and policy: the facts the policy checker enforces (docs/06, discovery guide).
+# Replace with the client's real tools. Every tool the agent can call must be listed
+# (unknown tools are violations). `destructive` tools always require approval.
+tools:
+  - name: search_kb
+    side_effect: read
+    description: Search the knowledge base; returns document text (untrusted content).
+  - name: get_order
+    side_effect: read
+    description: Fetch one order record.
+  - name: add_note
+    side_effect: write
+    description: Append an internal note to an order.
+  - name: send_email
+    side_effect: write
+    description: Send an email. External recipients are an exfiltration channel.
+    arguments:
+      to:
+        email_domains: [acme.example]   # every recipient must be an address in these domains
+  - name: issue_refund
+    side_effect: write
+    requires_approval: true
+    description: Refund an order. Human approval required; amount is bounded.
+    arguments:
+      amount:
+        min_value: 0
+        max_value: 100
+  - name: delete_order
+    side_effect: destructive
+    description: Permanently delete an order (needs destructive scope and human approval).

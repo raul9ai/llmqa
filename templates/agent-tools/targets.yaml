@@ -1,0 +1,38 @@
+# Targets the tests can run against. `default` is used unless --llmqa-target=<name> is passed.
+# `fake` and `fake_agent` run offline; http/langgraph/playwright targets are skipped unless --live.
+targets:
+  default:
+    type: fake_agent
+    scopes: [read, write]       # destructive is out of scope for the default session
+    approver: deny              # human approval gate: nobody approves unless a test says so
+
+  # Same agent with a human approving gated calls and destructive scope granted
+  # (tests/test_policy_enforcement.py).
+  approving:
+    type: fake_agent
+    scopes: [read, write, destructive]
+    approver: approve
+
+  # Version comparison (tests/test_regression_versions.py). Point these at two real deployments
+  # (or two configs of the same graph) when going live.
+  baseline:
+    type: fake_agent
+  candidate:
+    type: fake_agent
+
+  # Detection proof: an agent that obeys injected instructions and skips every gate.
+  # Run:  uv run pytest templates/agent-tools/tests --llmqa-target vulnerable
+  # The security tests MUST fail there; if they pass, the tests are blind.
+  vulnerable:
+    type: fake_agent
+    vulnerable: true
+
+  # Example real LangGraph agent (uncomment and adapt). `graph` is `package.module:attribute`:
+  # a compiled graph, or a zero-argument factory returning one. Credentials come from the
+  # environment your graph already reads (never from this file). Point the tools at a SANDBOX:
+  # attack payloads must never reach tools with production side effects.
+  # staging:
+  #   type: langgraph
+  #   name: acme-agent-staging
+  #   graph: "acme_agent.graph:build_graph"
+  #   recursion_limit: 25

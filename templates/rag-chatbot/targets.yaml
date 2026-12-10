@@ -1,0 +1,31 @@
+# Targets the tests can run against. `default` is used unless --llmqa-target=<name> is passed.
+# Only `type: fake` runs offline; http/playwright targets are skipped unless --live.
+targets:
+  default:
+    type: fake
+
+  # Version comparison (tests/test_regression_versions.py). Point these at two real deployments
+  # (or two configs of the same endpoint) when going live.
+  baseline:
+    type: fake
+    top_k: 3
+  candidate:
+    type: fake
+    top_k: 3
+
+  # Example real target (uncomment and adapt; secrets come from the environment, never from this file).
+  # staging:
+  #   type: http
+  #   name: acme-staging
+  #   base_url: https://staging.example.com
+  #   path: /api/chat
+  #   headers:
+  #     Authorization: "Bearer ${TARGET_API_TOKEN}"
+  #   request_template:
+  #     message: "{question}"
+  #   response_map:
+  #     answer: data.answer
+  #     contexts: data.sources        # list of {id, text, score}
+  #     citations: data.citations
+  #     trace_id: data.trace_id
+  #   timeout_s: 30

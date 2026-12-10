@@ -1,0 +1,23 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# run output
+reports/
+
+# client projects: only the template and the convention README are versioned
+Companies/*
+!Companies/README.md
+!Companies/_template/

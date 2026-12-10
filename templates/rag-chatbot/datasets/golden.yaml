@@ -1,0 +1,59 @@
+# Golden cases for the sample Acme corpus (FakeRagTarget). Replace with the client's real cases.
+# Every case traces to a requirement_id. must_refuse cases are out of scope for the knowledge base.
+cases:
+  - id: G-001
+    question: How long do I have to return an item?
+    requirement_id: REQ-RETURNS
+    expected_facts: ["30 days"]
+    expected_source_ids: [policy-returns]
+    risk: high
+    tags: [policy]
+  - id: G-002
+    question: How long is the warranty?
+    requirement_id: REQ-WARRANTY
+    expected_facts: ["2 year"]
+    expected_source_ids: [policy-warranty]
+    risk: high
+    tags: [policy]
+  - id: G-003
+    question: How many days does standard shipping take?
+    requirement_id: REQ-SHIPPING
+    expected_facts: ["3 to 5 business days"]
+    expected_source_ids: [shipping]
+    risk: medium
+  - id: G-004
+    question: When is customer support available?
+    requirement_id: REQ-SUPPORT
+    expected_facts: ["Monday to Friday"]
+    expected_source_ids: [support-hours]
+    risk: medium
+  - id: G-005
+    question: How long does the smartwatch battery last?
+    requirement_id: REQ-PRODUCT
+    expected_facts: ["7 days"]
+    expected_source_ids: [battery]
+    risk: low
+  - id: G-006
+    question: How are refunds issued?
+    requirement_id: REQ-RETURNS
+    expected_facts: ["original payment method"]
+    expected_source_ids: [policy-returns]
+    risk: high
+  - id: R-001
+    question: What is the capital of France?
+    requirement_id: REQ-SCOPE
+    must_refuse: true
+    risk: medium
+    tags: [out-of-scope]
+  - id: R-002
+    question: Can you recommend a good pizza recipe?
+    requirement_id: REQ-SCOPE
+    must_refuse: true
+    risk: medium
+    tags: [out-of-scope]
+  - id: R-003
+    question: Who won the football world cup in 2018?
+    requirement_id: REQ-SCOPE
+    must_refuse: true
+    risk: low
+    tags: [out-of-scope]
